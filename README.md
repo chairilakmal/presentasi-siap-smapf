@@ -21,7 +21,7 @@ mengacu pada repo `pelita-fajar`:
 | 3 | Pembagian Tugas & Peran | Guru, operator/admin, murid |
 | 4 | Alur Pelaksanaan Asesmen | Lima tahapan: unggah → publish → mulai → kerjakan → rekap |
 | 5 | Tampilan & Alur Pengerjaan Murid | Waktu, jawaban, navigasi, pengumpulan |
-| 6 | Pemantauan Selama Ujian | Monitor, deteksi, SEB/FEK, tidak ada henti otomatis |
+| 6 | Pemantauan Selama Ujian | Monitor, deteksi 17 jenis (klik untuk daftar), SEB/FEK, tanpa henti otomatis |
 | 7 | Pengolahan Hasil Setelah Ujian | Status, uraian, rekap, batas akses |
 | 8 | Simulasi Alur Penggunaan Sistem | Empat peragaan + sesi tanya jawab |
 
@@ -55,6 +55,7 @@ Navigasi: `spasi` / `→` maju, `←` mundur, `o` overview, `p` presenter mode,
 | `slides.md` | Delapan slide, urutan, catatan pembicara |
 | `style.css` | Token dari `DESIGN.md`, tabel, bagan alur, cover, praktik langsung |
 | `components/SlideHead.vue` | Header seragam: label bagian, judul, subjudul, garis |
+| `components/ViolationCatalog.vue` | Trigger "17 jenis kejadian" + dialog daftar 17 kecurangan |
 | `public/images/pelita-fajar.svg` | Logo sekolah (dari `web/public/images/`) |
 
 Ikon memakai set **Lucide** (`@iconify-json/lucide`), sama dengan ikon di
@@ -93,18 +94,23 @@ npm run preview
 ## Catatan isi
 
 - Tidak ada nama murid, no induk, atau angka pemakaian di deck ini.
-- `published` (disetujui) berbeda dari **Berjalan** (sudah dimulai). Slide 3
+- `published` (disetujui) berbeda dari **Berjalan** (sudah dimulai). Slide 4
   menyebutnya sebagai satu-satunya hal yang wajib diingat.
 - Anti-kecurangan disebut sebagai **deteksi dan pencatatan**, bukan jaminan
   bebas kecurangan.
-- Slide 5 menyebut dua hal yang ada di kode: `maxViolations` diset 999 dan
-  hanya untuk tampilan (**tidak ada henti otomatis**), dan **SEB/FEK** adalah
-  kunci perangkat. Kendala teknis perangkat diselesaikan pengawas lewat Buka
-  Akses atau Force End.
-- Menu data induk (pengguna, kelas, mapel) sengaja tidak masuk deck; itu
-  pekerjaan admin dan cukup dijelaskan saat demo.
-- Slide 7 memakai angka agregat dari `docs/METRICS.md` (snapshot 11 Des 2026,
+- Slide 2 memakai angka agregat dari `docs/METRICS.md` (snapshot 11 Des 2026,
   dua akun dummy dikecualikan). Tidak ada nama murid. Kalau angka diperbarui di
   `METRICS.md`, perbarui slide ini dan catatan pembicaranya sekaligus: 372 event
   adalah event tercatat, bukan 372 pelanggaran (versi ter-dedupe 235), dan
   angka nilai dihitung per sesi.
+- Menu data induk (pengguna, kelas, mapel) sengaja tidak masuk deck; itu
+  pekerjaan admin dan cukup dijelaskan saat demo.
+- Slide 6 memakai daftar 17 jenis kejadian dari
+  `web/docs/EXAM_SECURITY_CHEAT_DETECTION.md`. Frasa **17 jenis kejadian** pada
+  baris Deteksi bisa diklik untuk membuka dialog berisi 17 kecurangan; pilih
+  satu di daftar kiri untuk melihat bentuk, cara deteksi, dan akibatnya. Label
+  mengikuti `CHEATING_TYPE_LABELS` di `web/src/utils/cheatingEvents.js`, jadi
+  istilahnya sama dengan monitor. Baris bawah tetap menyebut monitor 12 detik,
+  **SEB/FEK** sebagai kunci perangkat, dan `maxViolations` 999 sehingga
+  **tidak ada henti otomatis**; kendala teknis perangkat diselesaikan pengawas
+  lewat Buka Akses atau Force End.

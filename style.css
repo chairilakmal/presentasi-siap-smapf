@@ -299,7 +299,7 @@ code {
   font-size: 1.1875rem;
   line-height: 1.45;
   color: var(--ink);
-  max-width: 32ch;
+  max-width: 52rem;
 }
 
 /* Agenda of the session, under a rule. */
@@ -307,7 +307,7 @@ code {
   margin-top: 2.1rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
-  max-width: 46ch;
+  max-width: 34rem;
 }
 
 .slidev-layout .cover-topic {

@@ -266,7 +266,7 @@ dengan pesan single_access_exhausted.
   <div class="row">
     <span class="row-icon i-lucide-shield-exclamation-point" aria-hidden="true" />
     <h3>Deteksi</h3>
-    <p class="row-text">17 jenis kejadian tercatat dan tampil di monitor.</p>
+    <ViolationCatalog class="row-text" />
   </div>
   <div class="row">
     <span class="row-icon i-lucide-lock-keyhole" aria-hidden="true" />
@@ -286,6 +286,12 @@ dengan pesan single_access_exhausted.
 Monitor dipakai guru dan admin, dengan cakupan berbeda. Filter "Hanya dengan
 pelanggaran" membantu saat sesi ramai.
 
+Frasa "17 jenis kejadian" pada baris Deteksi bisa diklik. Dialognya memuat
+daftar 17 jenis kecurangan: pilih satu di kolom kiri untuk melihat bentuk
+kecurangannya, cara sistem mendeteksinya, dan akibat yang tercatat. Panah
+atas/bawah berpindah jenis; Esc atau klik di luar dialog menutupnya. Label
+mengikuti monitor agar guru dan admin memakai istilah yang sama.
+
 Tidak ada batas jumlah pelanggaran yang menghentikan ujian. Di pengaturan ujian,
 maxViolations diset 999 dan komentarnya sendiri: "just for display, no
 auto-submit". Ujian berhenti karena murid mengumpulkan, waktu habis, atau
@@ -298,6 +304,16 @@ manual.
 
 SEB/FEK adalah pembatasan paling kuat: paket dengan Wajib SEB/FEK hanya bisa
 dibuka dari aplikasi kiosk, bukan peramban biasa.
+
+Bentuk kecurangan yang tercatat sengaja dipisahkan dari "hukuman": sistem ini
+mendeteksi dan mencatat, bukan menghukum otomatis. Beberapa deteksi nonaktif
+bawaan (kursor keluar area, ubah ukuran jendela) justru karena terlalu sensitif.
+
+Catatan untuk rincian split screen: split screen yang sudah aktif sebelum ujian
+dimulai ditolak di halaman pengantar; yang terdeteksi di dalam ujian adalah
+split screen yang dibuka setelah soal tampil. Pada perangkat yang salah ukur,
+murid tidak bisa melanjutkan dari perangkat itu — jalan keluarnya Force End
+dari dashboard, bukan tombol di halaman ujian.
 
 Kendala perangkat nyata: ada murid yang tidak bisa melanjutkan dari
 perangkatnya, misalnya split screen salah ukur atau aplikasi kiosk gagal jalan.
