@@ -1,0 +1,28 @@
+{
+  "name": "presentasi-siap-smapf",
+  "private": true,
+  "type": "module",
+  "description": "Deck pengenalan SIAP-SMAPF untuk pihak sekolah (Slidev).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build",
+    "build:pages": "slidev build --base /presentasi-siap-smapf/ && cp dist/index.html dist/404.html",
+    "preview": "vite preview --outDir dist",
+    "export": "slidev export",
+    "export:pdf": "slidev export --format pdf",
+    "format": "slidev format"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@iconify-json/lucide": "^1.2.165",
+    "@slidev/cli": "^53.2.1",
+    "@slidev/theme-default": "^0.25.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.66.0"
+  }
+}

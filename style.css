@@ -1,0 +1,411 @@
+/* ============================================================================
+   SIAP-SMAPF — deck skin
+   Tokens from web/DESIGN.md: ink / shell / canvas, Plus Jakarta Sans for
+   display, Inter for body, hairline rules, Lucide icons in one stroke weight.
+   ========================================================================== */
+
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+
+:root {
+  --ink: #1c1a17;
+  --muted: #57534e;
+  --soft: #6f6a62;
+  --shell: #f9fafd;
+  --canvas: #ffffff;
+  --brand: #c2410c;
+  --brand-tint: #fdf1ea;
+  --green: #15803d;
+  --line: #d4cfc5;
+  --line-soft: #e8e4dc;
+
+  --slidev-theme-primary: #c2410c;
+}
+
+/* ------------------------------------------------------------------ base -- */
+
+.slidev-layout {
+  display: flex;
+  flex-direction: column;
+  padding: 3.1rem 4rem 3rem;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slidev-layout h1 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.6rem;
+  max-width: 34ch;
+  text-wrap: balance;
+}
+
+.slidev-layout h3 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.slidev-layout p {
+  margin: 0;
+}
+
+.slidev-layout strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+code {
+  font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', monospace;
+  font-size: 0.86em;
+  padding: 0.05em 0.28em;
+  border: 1px solid var(--line-soft);
+  border-radius: 3px;
+  background: var(--shell);
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ rows -- */
+
+.rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.5rem 9.5rem 1fr;
+  column-gap: 1.75rem;
+  align-items: center;
+  min-height: 0;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.row-icon {
+  display: block;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.slidev-layout .row-text {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+.row-meta {
+  font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--soft);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Roles: the entry route sits in its own column. */
+.rows.is-role .row {
+  grid-template-columns: 1.5rem 10.5rem 1fr auto;
+}
+
+/* Metrics: 2x2 grid, figure first, then label, then note. */
+.metric-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 3rem;
+  row-gap: 2rem;
+  align-content: center;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 1.1rem;
+}
+
+/* Rule only between rows; the slide header already draws the top line. */
+.metric:nth-child(n + 3) {
+  border-top: 1px solid var(--line);
+}
+
+.metric-figure {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.slidev-layout .metric-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.metric-label .row-icon {
+  font-size: 18px;
+  color: var(--brand);
+}
+
+.slidev-layout .metric-note {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 40ch;
+}
+
+/* ----------------------------------------------------------- flowchart ---- */
+
+.flow-figure {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.flow-chart {
+  display: grid;
+  grid-template-columns: 1fr 1.5rem 1fr 1.5rem 1fr 1.5rem 1fr 1.5rem 1fr;
+  align-items: stretch;
+}
+
+.fc-node {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1.3rem 1.05rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.fc-node .row-icon {
+  font-size: 19px;
+  margin-bottom: 0.25rem;
+}
+
+.fc-node .fc-actor {
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  color: var(--soft);
+}
+
+.fc-node h3 {
+  font-size: 0.9375rem;
+}
+
+.fc-arrow {
+  align-self: center;
+  justify-self: center;
+  font-size: 15px;
+  color: var(--soft);
+}
+
+/* The one gate in the chain: publishing is not the same as opening the exam. */
+.fc-node.is-gate {
+  border-color: var(--brand);
+  background: var(--brand-tint);
+}
+
+.fc-node.is-gate .row-icon,
+.fc-node.is-gate h3 {
+  color: var(--brand);
+}
+
+.slidev-layout .fc-caption {
+  margin-top: 2.2rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.fc-caption strong {
+  font-weight: 600;
+  color: var(--brand);
+}
+
+/* ------------------------------------------------------------- closing ---- */
+
+/* Closing statement of a slide, on the last line of the sheet. */
+.slidev-layout .keyline {
+  margin-top: auto;
+  padding-top: 2rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 68ch;
+}
+
+.keyline strong {
+  font-weight: 600;
+  color: var(--brand);
+}
+
+/* ------------------------------------------------------------------ cover -- */
+
+.slidev-layout.cover-deck {
+  padding: 3.6rem 4.25rem;
+  background: var(--shell);
+}
+
+.cover-mark {
+  display: block;
+  width: 46px;
+  height: auto;
+  margin-bottom: 2.6rem;
+}
+
+.slidev-layout.cover-deck h1 {
+  color: var(--brand);
+  font-size: 4.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.038em;
+  margin: 0 0 1rem;
+  max-width: none;
+}
+
+.slidev-layout .cover-sub {
+  font-size: 1.1875rem;
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 32ch;
+}
+
+/* Agenda of the session, under a rule. */
+.cover-agenda {
+  margin-top: 2.1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  max-width: 46ch;
+}
+
+.slidev-layout .cover-topic {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.slidev-layout .cover-audience {
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+/* ------------------------------------------------------------------- demo -- */
+
+/* Closing act: same header as other slides, quieter surface. */
+.slidev-layout.demo-slide {
+  background: var(--shell);
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 3.5rem;
+  row-gap: 1.9rem;
+}
+
+.demo-item {
+  display: grid;
+  grid-template-columns: 1.375rem 1fr;
+  column-gap: 1rem;
+  align-items: start;
+}
+
+.demo-item .row-icon {
+  font-size: 19px;
+  margin-top: 0.1rem;
+  grid-row: span 2;
+}
+
+.demo-item .t {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.demo-item .d {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Closing line stands apart from the four demo steps. */
+.slidev-layout .demo-foot {
+  margin-top: auto;
+  padding-top: 1.7rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* ----------------------------------------------------------------- motion -- */
+
+/* The one authored moment: the cover settles, then the deck stays still. */
+@media (prefers-reduced-motion: no-preference) {
+  .cover-deck .cover-mark {
+    animation: rise 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .cover-deck h1 {
+    animation: rise 560ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  }
+
+  .cover-deck .cover-sub,
+  .cover-deck .cover-agenda {
+    animation: rise 620ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------- browser bits --- */
+
+::selection {
+  background: var(--brand-tint);
+  color: var(--ink);
+}
